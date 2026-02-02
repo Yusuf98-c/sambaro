@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sambalaro | US ⇄ Gambia</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-left">
+      <a class="brand" href="#">sambalaro</a>
+    </div>
+
+    <div class="nav-right">
+      <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="dropdown" id="dropdownMenu">
+        <button class="btn btn-ghost" id="openAuthBtn">Login</button>
+        <button class="btn btn-primary" id="openPostChooserBtn">Post an Item</button>
+        <a class="btn btn-ghost" href="#contact">Contact Us</a>
+        <hr class="sep" />
+        <button class="btn btn-ghost" id="openMyPostsBtn">My Posts</button>
+        <button class="btn btn-ghost" id="openMessagesBtn">
+          Messages <span class="pill" id="unreadPill">0</span>
+        </button>
+        <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero-image">
+      <div class="hero-image-overlay">
+        <h1>Send Items US ⇄ Gambia</h1>
+        <p>Browse listings. Find a carrier. Share dates and drop-off deadlines.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="#listings">Browse Listings</a>
+          <button class="btn btn-primary" id="heroPostBtn">Post an Item</button>
+        </div>
+
+        <p class="rules">
+          <b>Rules:</b> No illegal items, no weapons, no drugs, no cash, no explosives.
+          Use the in-app chat; don’t post phone numbers publicly.
+        </p>
+      </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="listings" id="listings">
+      <div class="filters filters-centered">
+        <select id="routeFilter" class="input">
+          <option value="all">All Routes</option>
+          <option value="us-to-gm">US → Gambia</option>
+          <option value="gm-to-us">Gambia → US</option>
+        </select>
+
+        <select id="typeFilter" class="input">
+          <option value="all">All Types</option>
+          <option value="sender">Sender (needs carrier)</option>
+          <option value="carrier">Carrier (traveling)</option>
+        </select>
+
+        <input
+          id="searchInput"
+          class="input"
+          placeholder="Search title, type, cities, notes, dates..."
+        />
+
+        <select id="sortSelect" class="input">
+          <option value="newest">Sort: Newest</option>
+          <option value="deadline">Sort: Closest deadline</option>
+          <option value="city">Sort: City (A→Z)</option>
+          <option value="route">Sort: Route</option>
+        </select>
+
+        <button id="clearFiltersBtn" class="btn btn-ghost">Clear filters</button>
+      </div>
+
+      <div class="listings-status" id="listingsStatus"></div>
+
+      <div class="empty" id="emptyState">
+        <h3>No listings found</h3>
+        <p class="muted">Try changing filters or clearing the search.</p>
+        <button class="btn btn-primary" id="emptyClearBtn">Clear filters</button>
+      </div>
+
+      <div class="grid" id="cardsGrid"></div>
+
+      <div class="load-more-wrap">
+        <button class="btn btn-ghost" id="loadMoreBtn">Load more</button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact-card">
+        <h3>Contact Us</h3>
+        <p class="muted">This form is front-end only for now. You can connect it to email later.</p>
+
+        <form id="contactForm">
+          <div class="row">
+            <input class="input" placeholder="Your name" required />
+            <input class="input" type="email" placeholder="Email" required />
+          </div>
+
+          <textarea class="input" rows="4" placeholder="Message..." required></textarea>
+          <button class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAILS MODAL -->
+  <div class="modal-backdrop" id="detailsBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+      <div class="modal-top">
+        <h3 id="detailsTitle">Listing details</h3>
+        <button class="modal-x" id="detailsCloseBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body" id="detailsBody"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="reportListingBtn">Report Listing</button>
+        <button class="btn btn-primary" id="contactBtn">Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modal-top">
+        <h3 id="authTitle">Login / Sign Up</h3>
+        <button class="modal-x" id="authCloseBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="tabs">
+          <button class="tab active" id="tabLogin">Login</button>
+          <button class="tab" id="tabSignup">Sign Up</button>
+        </div>
+
+        <form id="loginForm" class="stack">
+          <input class="input" id="loginEmail" type="email" placeholder="Email" required />
+          <input class="input" id="loginPassword" type="password" placeholder="Password" required />
+          <button class="btn btn-primary" type="submit">Login</button>
+          <div class="muted tiny">Demo: demo@sambalaro.com / demo123</div>
+        </form>
+
+        <form id="signupForm" class="stack hidden">
+          <input class="input" id="signupName" placeholder="Name" required />
+          <input class="input" id="signupEmail" type="email" placeholder="Email" required />
+          <input
+            class="input"
+            id="signupPassword"
+            type="password"
+            placeholder="Password (min 6)"
+            required
+          />
+          <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+
+        <div id="authMsg" class="muted"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST CHOOSER -->
+  <div class="modal-backdrop" id="postChooserBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="postChooserTitle">
+      <div class="modal-top">
+        <h3 id="postChooserTitle">What do you want to post?</h3>
+        <button class="modal-x" id="postChooserCloseBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="chooser">
+          <button class="btn btn-primary" id="openPostSenderBtn">
+            I’m sending an item (Sender)
+          </button>
+          <button class="btn btn-ghost" id="openPostCarrierBtn">
+            I’m traveling / I can carry (Carrier)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST FORM MODAL -->
+  <div class="modal-backdrop" id="postBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+      <div class="modal-top">
+        <h3 id="postTitle">Create a post</h3>
+        <button class="modal-x" id="postCloseBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="postForm" class="stack">
+          <input type="hidden" id="postRole" />
+
+          <div class="grid2">
+            <select id="postRoute" class="input" required>
+              <option value="us-to-gm">US → Gambia</option>
+              <option value="gm-to-us">Gambia → US</option>
+            </select>
+            <input id="postItemType" class="input" placeholder="Item type (Phone, Clothes...)" required />
+          </div>
+
+          <input id="postTitleInput" class="input" placeholder="Title (ex: Send iPhone to Banjul)" required />
+
+          <div class="grid2">
+            <input id="postFromCity" class="input" placeholder="From city" required list="citiesDatalist" />
+            <input id="postToCity" class="input" placeholder="To city" required list="citiesDatalist" />
+          </div>
+
+          <div class="grid2">
+            <input id="postWeight" class="input" placeholder="Weight (ex: 3 lb)" />
+            <input id="postSize" class="input" placeholder="Size (Small/Medium/Large)" />
+          </div>
+
+          <div class="grid2">
+            <input id="postDeadline" class="input" type="date" />
+            <input id="postTravelDate" class="input" type="date" />
+          </div>
+
+          <div class="grid2">
+            <input id="postPrice" class="input" type="number" placeholder="Price (optional)" />
+            <input id="postPhotoUrl" class="input" placeholder="Photo URL (optional)" />
+          </div>
+
+          <input id="postPickup" class="input" placeholder="Pickup details (optional)" />
+          <input id="postDropoff" class="input" placeholder="Drop-off details (optional)" />
+          <textarea id="postNotes" class="input" rows="3" placeholder="Notes (optional)"></textarea>
+
+          <button class="btn btn-primary" type="submit">Submit</button>
+          <div id="postMsg" class="muted"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY POSTS MODAL -->
+  <div class="modal-backdrop" id="myPostsBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="myPostsTitle">
+      <div class="modal-top">
+        <h3 id="myPostsTitle">My Posts</h3>
+        <button class="modal-x" id="myPostsCloseBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body" id="myPostsBody"></div>
+    </div>
+  </div>
+
+  <!-- MESSAGES MODAL -->
+  <div class="modal-backdrop" id="messagesBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="messagesTitle">
+      <div class="modal-top">
+        <h3 id="messagesTitle">Messages</h3>
+        <button class="modal-x" id="messagesCloseBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="messages-layout">
+          <div class="threads" id="threadsList"></div>
+
+          <div class="chat">
+            <div class="chat-head" id="chatHead">Select a conversation</div>
+            <div class="chat-body" id="chatBody"></div>
+
+            <form class="chat-send" id="chatSendForm">
+              <input class="input" id="chatInput" placeholder="Type a message..." />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+
+            <div class="chat-actions">
+              <button class="btn btn-ghost" id="reportUserBtn">Report User</button>
+              <button class="btn btn-ghost" id="blockUserBtn">Block User</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="msgSys" class="muted"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- datalist for auto-suggest (optional starter) -->
+  <datalist id="citiesDatalist">
+    <option value="Chicago"></option>
+    <option value="Minneapolis"></option>
+    <option value="Iowa City"></option>
+    <option value="Dallas"></option>
+    <option value="Atlanta"></option>
+    <option value="Boston"></option>
+    <option value="Banjul"></option>
+    <option value="Serekunda"></option>
+    <option value="Brikama"></option>
+    <option value="Farafenni"></option>
+  </datalist>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
